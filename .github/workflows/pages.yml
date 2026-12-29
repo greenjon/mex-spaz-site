@@ -1,0 +1,16 @@
+# Deploys this repo to GitHub Pages on every push to main.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    uses: greenjon/greenjon-web/.github/workflows/pages.yml@main

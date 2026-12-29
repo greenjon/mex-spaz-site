@@ -1,0 +1,17 @@
+/* mx.spaz.org theme, borrowed from the SPAZ Radio site: deep blue with neon green and yellow.
+   The layout is assets/kit/base.css, a copy of greenjon-web's kit/base.css; make changes here, not there. */
+:root {
+  --bg: #06041f;
+  --panel: #110a52;
+  --line: #2b2394;
+  --text: #eeeeff;
+  --muted: #aeaadd;
+  --accent: #00ff00;
+  --accent-hi: #ffff00;
+  --on-accent: #000;
+  color-scheme: dark;
+}
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.hero { padding-block: 120px; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin-bottom: 16px; }
