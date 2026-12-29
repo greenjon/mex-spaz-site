@@ -23,3 +23,7 @@ main { flex: 1; }
 .hero h1, .lede, .notfound { text-shadow: 0 2px 12px #000, 0 0 3px #000; }
 .site-footer { background: color-mix(in srgb, var(--bg) 80%, transparent); }
 .hero .btn:not(.btn-primary) { background: color-mix(in srgb, var(--bg) 75%, transparent); }
+.lang-switch { display: flex; gap: 4px; }
+.lang-switch a { padding: 4px 12px; border-radius: 999px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.lang-switch a:hover { color: var(--accent-hi); }
+.lang-switch a[aria-current] { background: var(--accent); color: var(--on-accent); }
