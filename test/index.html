@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>mx.spaz.org — audio/video test</title>
+  <link rel="stylesheet" href="../assets/kit/base.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <style>
+    #visuals, #visuals iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+    #visuals { opacity: 0; transition: opacity 1s; }
+    #visuals.on { opacity: 1; }
+    main { position: relative; padding: 24px; }
+    pre { background: rgb(0 0 0 / 0.7); padding: 12px; display: inline-block; font-size: 14px; }
+    button { cursor: pointer; font: inherit; background: var(--bg); }
+    button[aria-pressed=true], button[aria-pressed=true]:hover { background: var(--accent); color: var(--on-accent); }
+  </style>
+</head>
+<body>
+  <div id="visuals"></div>
+  <main>
+    <button class="btn" id="audio" aria-pressed="false">Audio</button>
+    <button class="btn" id="video" aria-pressed="false">Video</button>
+    <br><pre id="log"></pre>
+  </main>
+  <script type="module">
+    import { setSound, setTap, status } from '../assets/js/radio.js';
+    import { createVisuals } from '../assets/js/visuals.js';
+    const $ = (id) => document.getElementById(id);
+    const seen = { picture: 'off', analysis: 'not started', error: 'none', level: 0, blocks: 0 };
+    const isOn = (b) => b.getAttribute('aria-pressed') === 'true';
+    const set = (b, on) => b.setAttribute('aria-pressed', on);
+    const fail = (e) => { seen.error = `${e.name ?? ''} ${e.message ?? e}`; };
+    const visuals = createVisuals($('visuals'), {
+      ready() { seen.picture = 'ready'; $('visuals').classList.toggle('on', isOn($('video'))); },
+      failed(why) { seen.picture = `failed: ${why}`; $('visuals').classList.remove('on'); },
+      audio(running) { seen.analysis = running ? 'running' : 'BLOCKED by the browser'; },
+    });
+    const feed = (pcm, rate) => {
+      seen.blocks++;
+      seen.level = pcm.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+      visuals.feed(pcm, rate);
+    };
+    $('audio').onclick = () => { const on = !isOn($('audio')); set($('audio'), on); setSound(on).catch(fail); };
+    $('video').onclick = () => {
+      const on = !isOn($('video'));
+      set($('video'), on);
+      if (on) { visuals.start(); if (seen.picture === 'ready') $('visuals').classList.add('on'); else seen.picture = 'loading'; }
+      else { visuals.stop(); $('visuals').classList.remove('on'); }
+      setTap(on ? feed : null).catch(fail);
+    };
+    window.testState = () => ({ ...seen, ...status() });
+    setInterval(() => { $('log').textContent = Object.entries(window.testState()).map(([k, v]) => `${k}: ${typeof v === 'number' ? v.toFixed(2) : v}`).join('\n'); }, 250);
+  </script>
+</body>
+</html>
