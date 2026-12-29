@@ -2,6 +2,7 @@
 // Each works without the other; Video alone listens to the stream silently.
 import { setSound, setTap, onState } from './radio.js';
 import { createVisuals } from './visuals.js';
+import './lang.js';
 
 const READY_MS = 30000;   // no picture by then (spaz.org down, say): give up and keep the background picture
 const audio = document.getElementById('audio');
