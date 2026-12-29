@@ -12,6 +12,13 @@
   color-scheme: dark;
 }
 body { min-height: 100vh; display: flex; flex-direction: column; }
+/* Fixed layer rather than background-attachment: fixed, which iOS Safari doesn't support. The gradient keeps text readable. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(rgb(6 4 31 / 0.55), rgb(6 4 31 / 0.25)), url("../images/background.webp") center / cover no-repeat; }
+html { background: var(--bg); }
+body { background: none; }
 main { flex: 1; }
 .hero { padding-block: 120px; }
 .hero h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin-bottom: 16px; }
+.hero h1, .lede, .notfound { text-shadow: 0 2px 12px #000, 0 0 3px #000; }
+.site-footer { background: color-mix(in srgb, var(--bg) 80%, transparent); }
