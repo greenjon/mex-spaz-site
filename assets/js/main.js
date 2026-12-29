@@ -4,7 +4,7 @@ import { setSound, setTap, onState } from './radio.js';
 import { createVisuals } from './visuals.js';
 import './lang.js';
 
-const READY_MS = 30000;   // no picture by then (spaz.org down, say): give up and keep the background picture
+const READY_MS = 90000;   // no picture by then (spaz.org down, say): give up and keep the background picture
 const audio = document.getElementById('audio');
 const video = document.getElementById('video');
 const isOn = (b) => b.getAttribute('aria-pressed') === 'true';
@@ -55,5 +55,12 @@ video.addEventListener('click', () => {
 });
 // Hidden, the visuals rest, and so does the stream unless it is being listened to.
 document.addEventListener('visibilitychange', () => { if (isOn(video) && ready) run(!document.hidden); });
+
+// The visuals are dozens of small files: fetched ahead, once the page itself is done, so that Video starts quickly.
+// Not for visitors who asked their browser to save data.
+if (!navigator.connection?.saveData) {
+  const ahead = () => setTimeout(() => visuals.load(), 1000);
+  if (document.readyState === 'complete') ahead(); else window.addEventListener('load', ahead);
+}
 
 document.getElementById('switches').hidden = false;   // they do nothing without this script
